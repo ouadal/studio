@@ -9,13 +9,13 @@ import {
 } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import type { Device } from '@/lib/types';
-import { Lightbulb, Thermometer, Droplets, Loader2, Edit, Trash2 } from 'lucide-react';
+import { Lightbulb, Thermometer, Droplets, Loader2, Trash2 } from 'lucide-react';
 import { doc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import { useToast } from '@/hooks/use-toast';
-import { formatDistanceToNow } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import React, { useState } from 'react';
+import { LastUpdated } from './last-updated';
 
 const deviceIcons = {
   lamp: <Lightbulb className="h-6 w-6 text-muted-foreground" />,
@@ -130,10 +130,7 @@ export function DeviceCard({ device }: { device: Device }) {
         <div className="flex flex-col justify-between h-full">
             <div className="mb-4">{renderContent()}</div>
             <div className="text-xs text-muted-foreground mt-2 flex justify-between items-center">
-              <span>
-                Updated{' '}
-                {formatDistanceToNow(new Date(device.lastUpdated), { addSuffix: true })}
-              </span>
+             <LastUpdated timestamp={device.lastUpdated} />
                <button onClick={handleDelete} disabled={isDeleting} className="text-destructive/70 hover:text-destructive p-1 rounded-md disabled:opacity-50 disabled:cursor-not-allowed">
                 {isDeleting ? <Loader2 className="h-4 w-4 animate-spin"/> : <Trash2 className="h-4 w-4"/>}
               </button>
